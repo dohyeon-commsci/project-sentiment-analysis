@@ -1,0 +1,71 @@
+﻿Research Question: 
+To what extent does the tone of executive remarks during quarterly earnings calls correlate with short-term abnormal stock returns across major technology companies?
+
+
+In this project, I wanted to find out whether companies’ more positive tone of the quarterly earnings calls than their usual tone affects better stock returns on the next trading day. The main idea is that if the tone of a call influences investors how they react to the company’s result, it might also affect their stock price. This project focuses on investigating a possible relationship and correlation between two variables rather than trying to prove that one thing causes the other. 
+
+
+Data
+For the data, I used a Kaggle dataset for earning call transcripts for each of the six large technology companies: Apple, Microsoft, Alphabet, Amazon, Meta and Nvidia. The first objective was collecting transcript data for seven companies including Tesla, however, during the process I found difficulty in finding enough and usable transcript data of Tesla. Therefore, I decided to exclude Tesla from the list of the target companies. 
+
+
+Each transcript is saved as a separate text file. During the process, I found that two files were not actual earnings call transcripts, therefore I removed two files-one from Microsoft and one from Nvidia. After checking the files for duplicates and encoding problems, I ended up with 162 transcripts, with 27 calls for each company. They cover the period from November 2017 to August 2024. While checking the data is properly populated for each quarter, I found that one Nvidia quarter was also missing from the dataset(Q3 2019). 
+
+
+
+
+
+
+Method
+In order to use stock prices for six companies, I used the Python library yfinance for downloading daily closing prices and the S&P 500. Since some transcripts do not include the exact time of each call, I assumed that the calls happened after the stock market closed. Therefore, I measured the stock reaction from the closing price on the earning date to the closing price on the next trading day. To measure the extra raise in stock price after the earning call, I subtracted the S&P 500 return from each company’s return. It allows me to separate company specific movements from general market movement. 
+
+
+Across all 162 calls, the average excess return was around +1.0% with a standard deviation of 6.7%. The returns ranged from approximately -23.9 to +23%.
+  
+
+
+
+For sentiment analysis. I used the Loughran-McDonald dictionary. It is specifically designed for financial texts which makes it more suitable for this project. I cleaned each transcript by converting all text to upper case, removing punctuation by using ‘import string’, and splitting the text into individual words. Then calculated the score for the tone of the transcript by counting how many words appeared in the positive and negative word lists. In the Lughran-McDonald dictionary, the positive list contains 247 words, and the negative list contains 2,345 words. 
+
+
+I calculated tone using the following formula: 
+Tone = (Positive words - Negative words) / Total number of words
+
+
+The average tone across the transcripts was slightly positive (0.0092), which was predicted because company executives generally want to present their business in a positive way. Also, it was noticeable that some companies use more positive languages than other companies such as Alphabet which had an average tone of 0.0127 while Amazon had an average tone of 0.0070.    
+
+
+Conclusion
+To measure the correlation between tone and stock returns, I used Spearman’s rank correlation. 
+
+
+I found a correlation of p = 0.16 (p-value = 0.046). This suggests a weak positive relationship between how positive a company sounds and its next-day stock return. The p-value is below 0.05, so the result can be considered as statistically significant. 
+
+
+For analysis of each company, Amazon was the only company with a p-value below 0.05 (p = 0.022). Since only limited data was used to analyze to see the correlation between each company and their stock price, it would be possible that this result happened by chance. Moreover, the scatter plot shows quite spread out points and it does not show a very clear pattern.
+
+
+Overall, the results suggest that there might be a small positive relationship between earnings call tone and next-day stock returns, but the evidence is not particularly strong. 
+
+
+  
+
+
+
+Limitation
+There are a few limitations while interpreting the results. 
+
+
+First, the dataset is relatively small, with 162 calls in total and only 27 per company. This makes limitations when getting the results which makes it less precise. 
+
+
+Second, there was not the data of exact time of each earning call, therefore, I assumed that calls took place after the market closed, but this might not be correct in every case. If some calls happened during trading hours, the return calculation could be slightly inaccurate and results would be different. 
+
+
+Another limitation was that there were not enough confounders that I controlled while analysing the correlation between tone of quarterly earning calls and stock price. There are various factors that influence stock prices including whether a company performed much better or worse than what analysts expected and what management says about the future. Moreover, there could be personal scandals or management crises that could highly affect the company’s stock price. Due to these confounders, the influence of positive tone on a better stock return could not be clearly measured. 
+
+
+Moreover, there could be another limitation with the sentiment analysis itself. The dictionary does not understand the context of the sentence. For example, it might count the word “good” as positive even  in a sentence such as “not good”.
+
+
+Even though I analysed the entire transcript, including operator comment and repeated information, it does not tell us how much management’s actual tone was positive or negative. Accordingly, since I used only one sentiment dictionary and a relatively simple method to calculate excess return, the results could be less clear and precise. To further improve the project, using different methods that could analyze the actual tone of the transcript might be helpful.

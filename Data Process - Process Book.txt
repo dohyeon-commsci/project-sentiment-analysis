@@ -1,0 +1,111 @@
+﻿Process Book
+
+
+Date of entry: Nov 27, 2026
+What I’ve worked on:
+* Downloaded earnings call transcript data for 7 companies from Kaggle and Hugging Face. Set up raw, interim, and processed folders and use .gitignore so raw and processed don't get committed.
+What problems I encountered: 
+* Haven't checked if the data is usable yet, and setting up folder structure and using github was unfamiliar at first.
+What I learned: 
+* Learned how to organize data folders and exclude raw and processed files with .gitignore from Youtube and friends who do coding.
+Which resources did I use: 
+* Friends, Google, Youtube, Kaggle, Hugging Face.
+
+
+Date of entry: Nov 29, 2026
+What I’ve worked on: 
+* Checked how many files each company had and noticed Tesla didn't have enough data. Tried downloading more Tesla data from Kaggle and Hugging Face, and checked files using Pathlib.
+What problems I encountered: 
+* Tesla data was lacking, and Pathlib was totally new to me so writing the code to check files automatically took some trial and error.
+What I learned: 
+* Learned how to use Kaggle and Hugging Face via Google search, and picked up Pathlib with AI help to check files in my folders automatically.
+Which resources did I use: 
+* Google search, AI, Kaggle, Hugging Face, Pathlib.
+
+
+Date of entry: Dec 1, 2026
+What I’ve worked on: 
+* Dropped Tesla and decided to use 6 companies instead. Chose .txt files over Hugging Face .parquet, checked duplicates and encoding across 162 files, and matched call_date using yfinance.
+What problems I encountered: 
+* Tesla had bad transcripts, too much mixed-in data from other companies, and only around 4 usable items. Matching fiscal quarter ends and earnings dates was super confusing, and search results had code I couldn't really follow.
+What I learned: 
+* Learned how to pull data via API with yfinance for the first time. Built for loops myself and debugged errors with AI to get earnings dates, calculate quarter ends, and match call_date.
+Which resources did I use: 
+* Google search, AI, yfinance.
+
+
+Date of entry: Dec 2, 2026
+What I’ve worked on: 
+* Set the event day to the first trading day after call_date, defined excess return as stock return minus S&P 500 return, and calculated excess_ret using yfinance prices.
+What problems I encountered: 
+* Finding the right ticker/name for S&P 500 was annoying, and I kept hitting Timestamp KeyErrors because yfinance returned a DataFrame instead of what I expected. Coding to get the price data that I want was so confusing and complicated. 
+What I learned: 
+* Learned how to fetch stock prices for exact dates and got S&P 500 with AI help. Used isinstance after asking AI so I could get a 1D Series cleanly and avoid the KeyError.
+Which resources did I use: 
+* AI, Google search, yfinance.
+
+
+Date of entry: Dec 3, 2026
+What I’ve worked on: 
+* Calculated Loughran-McDonald tone (tone) and company-mean-centered tone deviation (tone_dev). Downloaded the Loughran-McDonald CSV, built positive and negative word sets, split transcripts into word lists, and counted positive/negative words.
+What problems I encountered: 
+* Turning text into word lists and counting sentiment words cleanly without getting lost in row alignment took some figuring out. Structuring code to get the number of pos/neg words in the transcript took so much time. 
+What I learned: 
+* Used words.explode() for the first time to count positive and negative words and compute tone and tone_dev.
+Which resources did I use: 
+* Loughran-McDonald dictionary CSV, Python / pandas, AI.
+
+
+Date of entry: Dec 4, 2026
+What I’ve worked on: 
+* Ran Spearman correlation, built a Bokeh scatter plot, and worked on proof of concept
+What problems I encountered: 
+* I knew Spearman theory from SPSS, but writing it in Python with SciPy felt confusing at first. Bokeh had fewer examples online than Plotly, so figuring out colors and figure setup was rough. Tried to code myself by referring to SciPy, but it kept giving me an error.
+What I learned: 
+* Ran statistical analysis and built tables in Python for the first time with AI help. Learned how Bokeh arguments and colors fit together by asking AI and tweaking the plot.
+Which resources did I use: 
+* SciPy, Bokeh, AI.
+
+
+Date of entry: Dec 6, 2026
+What I’ve worked on: 
+* Cleaned up leftover test code, tried turning repeated code into functions, and added hover and click_policy="hide" to Bokeh plots, using a for loop to assign colors automatically.
+What problems I encountered: 
+* Some earlier code I found via search or AI was hard to remember and felt messy when I tried to wrap it into functions.
+What I learned:
+* Reviewed older code to actually understand it before turning it into functions, and added interactive Bokeh features like hover, click_policy="hide", and loop-based colors.
+Which resources did I use: 
+* Bokeh, AI, earlier project notes/code.
+
+
+Date of entry: Dec 8, 2026
+What I’ve worked on:
+* Built a Bokeh bar chart showing each company's excess return when tone is above vs. below average, since a scatter plot alone felt incomplete. Designed the bar chart by referring to the previous scatter plot. 
+What problems I encountered: 
+* The chart size looked off, bars overlapped, and labels/names repeated. Couldn't fix it all that day, so I pushed the rest to the next day.
+What I learned: 
+* Realized a scatter plot alone doesn't show company-by-company patterns clearly enough, so a grouped/comparison bar chart is a better addition.
+Which resources did I use: 
+* Bokeh.
+
+
+Date of entry: Dec 9, 2026
+What I’ve worked on: 
+* Fixed the bar chart layout bugs, adjusted spacing between the two bars per ticker using dodge, set explicit colors for each bar, and added hover and Span.
+What problems I encountered:
+* Getting the two bars per company separated cleanly without overlap or weird labels took some trial and error.
+What I learned: 
+* Learned dodge for side-by-side bars, manual bar coloring, and Span in Bokeh while polishing the chart.
+Which resources did I use: 
+* Bokeh, AI, Google search
+
+
+Date of entry: Dec 10, 2026
+What I’ve worked on: 
+* Cleaned up the notebook, decided what code to cut or turn into functions more, checked the final version, updated proof of concept and finalizing process book
+What problems I encountered:
+* Tried to pack repeated codes into functions during final cleanup, but it triggered KeyErrors and other errors. 
+What I learned:
+* Debugged the final cleanup errors with AI and wrapped up the notebook cleanly.
+Which resources did I use: 
+* AI, Jupyter Notebook.
